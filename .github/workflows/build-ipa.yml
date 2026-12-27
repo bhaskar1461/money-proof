@@ -36,8 +36,8 @@ jobs:
       - name: Build unsigned Release app
         run: |
           xcodebuild build \
-            -project ScreenPrank.xcodeproj \
-            -scheme ScreenPrank \
+            -project MoneyProof.xcodeproj \
+            -scheme MoneyProof \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
@@ -49,25 +49,25 @@ jobs:
 
       - name: Package IPA
         run: |
-          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/ScreenPrank.app"
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/MoneyProof.app"
           test -d "$APP_PATH"
           test -f "$APP_PATH/Info.plist"
-          test -f "$APP_PATH/ScreenPrank"
+          test -f "$APP_PATH/MoneyProof"
 
-          rm -rf build/Payload build/ScreenPrank.ipa
+          rm -rf build/Payload build/MoneyProof.ipa
           mkdir -p build/Payload
           cp -R "$APP_PATH" build/Payload/
-          (cd build && zip -r -y -q ScreenPrank.ipa Payload)
+          (cd build && zip -r -y -q MoneyProof.ipa Payload)
 
           echo "Created IPA:"
-          ls -lh build/ScreenPrank.ipa
-          unzip -l build/ScreenPrank.ipa | head -n 25
+          ls -lh build/MoneyProof.ipa
+          unzip -l build/MoneyProof.ipa | head -n 25
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ScreenPrank-IPA
-          path: build/ScreenPrank.ipa
+          name: MoneyProof-IPA
+          path: build/MoneyProof.ipa
           if-no-files-found: error
           retention-days: 30
 
@@ -78,10 +78,10 @@ jobs:
         run: |
           TAG="latest"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" build/ScreenPrank.ipa --clobber
+            gh release upload "$TAG" build/MoneyProof.ipa --clobber
           else
-            gh release create "$TAG" build/ScreenPrank.ipa \
-              --title "ScreenPrank (Latest Unsigned IPA)" \
+            gh release create "$TAG" build/MoneyProof.ipa \
+              --title "Money Proof (Latest Unsigned IPA)" \
               --notes "Unsigned iOS IPA built by GitHub Actions for sideloading with Sideloadly. Commit: ${{ github.sha }}" \
               --prerelease
           fi

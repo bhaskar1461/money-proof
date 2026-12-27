@@ -4,7 +4,7 @@ import MediaPlayer
 import UIKit
 
 @main
-struct ScreenPrankApp: App {
+struct MoneyProofApp: App {
     @StateObject private var manager = PrankManager()
 
     var body: some Scene {
@@ -417,7 +417,7 @@ struct SetupView: View {
                     Image(systemName: "iphone.slash")
                         .font(.system(size: 56))
                         .foregroundStyle(.red)
-                    Text("ScreenPrank")
+                    Text("Money Proof")
                         .font(.largeTitle.bold())
                     Text("Simulates a dead, unresponsive screen")
                         .font(.subheadline)

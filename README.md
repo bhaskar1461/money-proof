@@ -1,4 +1,4 @@
-# ScreenPrank
+# Money Proof
 
 A SwiftUI iOS prank app that simulates a dead, unresponsive screen.
 
@@ -12,14 +12,14 @@ A SwiftUI iOS prank app that simulates a dead, unresponsive screen.
 
 ## Build IPA with GitHub Actions
 Every push to `main` (or manual run under the **Actions** tab) runs `.github/workflows/build-ipa.yml` on `macos-latest`:
-1. Generates `ScreenPrank.xcodeproj` via [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `project.yml`.
+1. Generates `MoneyProof.xcodeproj` via [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `project.yml`.
 2. Builds an unsigned Release `.app` for `iphoneos`.
-3. Packages `Payload/ScreenPrank.app` into `ScreenPrank.ipa`.
-4. Uploads `ScreenPrank.ipa` both as the `ScreenPrank-IPA` workflow artifact and to the `latest` GitHub pre-release for direct download.
+3. Packages `Payload/MoneyProof.app` into `MoneyProof.ipa`.
+4. Uploads `MoneyProof.ipa` both as the `MoneyProof-IPA` workflow artifact and to the `latest` GitHub pre-release for direct download.
 
 ## Install with Sideloadly
-1. Download `ScreenPrank.ipa` from **Releases -> latest** (or unzip the `ScreenPrank-IPA` artifact from **Actions**).
+1. Download `MoneyProof.ipa` from **Releases -> latest** (or unzip the `MoneyProof-IPA` artifact from **Actions**).
 2. Connect your iPhone to your PC and open **Sideloadly**.
-3. Drag `ScreenPrank.ipa` into Sideloadly, enter your Apple ID, and click **Start**.
+3. Drag `MoneyProof.ipa` into Sideloadly, enter your Apple ID, and click **Start**.
 4. On your iPhone: **Settings -> General -> VPN & Device Management** -> trust your Apple ID profile.
 5. Enable **Developer Mode** if prompted (**Settings -> Privacy & Security -> Developer Mode**).
