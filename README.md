@@ -5,7 +5,10 @@ A SwiftUI iOS prank app that simulates a dead, unresponsive screen.
 ## Features
 - **Activation delay** (`3s`, `5s`, `10s`) with circular countdown ring
 - **Screen styles:** `Pure Black` or `Dead Battery` (brief dim red battery icon on tap)
-- **Exit:** Press **Volume Down** once (or **3-finger double-tap** anywhere as a backup)
+- **Exit (either secret code works, customizable in Setup):**
+  - **Volume Sequence** (default: `Up → Up → Down → Down`, editable 2–6 presses)
+  - **Corner Tap Code** (default: `TL → BR → TR → BL`, editable 2–6 invisible corner taps)
+  - **Backup:** **3-finger triple-tap** anywhere on the black screen
 - **Optional fake lock screen** on exit with swipe-up dismissal
 - Automatic brightness & volume restoration (including when backgrounding the app)
 - Persisted settings via `UserDefaults`
