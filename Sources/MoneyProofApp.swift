@@ -86,6 +86,7 @@ final class PrankManager: ObservableObject {
     private enum DefaultsKey {
         static let delay = "selectedDelay"
         static let useFakeLockScreen = "useFakeLockScreen"
+        static let useProximitySensor = "useProximitySensor"
         static let style = "prankStyle"
         static let volumeSequence = "volumeSequence"
         static let cornerSequence = "cornerSequence"
@@ -99,6 +100,10 @@ final class PrankManager: ObservableObject {
 
     @Published var useFakeLockScreen: Bool {
         didSet { UserDefaults.standard.set(useFakeLockScreen, forKey: DefaultsKey.useFakeLockScreen) }
+    }
+
+    @Published var useProximitySensor: Bool {
+        didSet { UserDefaults.standard.set(useProximitySensor, forKey: DefaultsKey.useProximitySensor) }
     }
 
     @Published var style: PrankStyle {
@@ -160,6 +165,7 @@ final class PrankManager: ObservableObject {
         let storedDelay = defaults.integer(forKey: DefaultsKey.delay)
         self.selectedDelay = Self.availableDelays.contains(storedDelay) ? storedDelay : 3
         self.useFakeLockScreen = defaults.object(forKey: DefaultsKey.useFakeLockScreen) as? Bool ?? true
+        self.useProximitySensor = defaults.object(forKey: DefaultsKey.useProximitySensor) as? Bool ?? true
         self.style = PrankStyle(rawValue: defaults.string(forKey: DefaultsKey.style) ?? "") ?? .blackout
 
         if let rawVolume = defaults.string(forKey: DefaultsKey.volumeSequence) {
@@ -251,6 +257,9 @@ final class PrankManager: ObservableObject {
 
         dimBrightness()
         UIApplication.shared.isIdleTimerDisabled = true
+        if useProximitySensor {
+            UIDevice.current.isProximityMonitoringEnabled = true
+        }
         setupAudioSessionAndObserver()
 
         state = .prank
@@ -263,6 +272,7 @@ final class PrankManager: ObservableObject {
         teardownObserverAndRestoreVolume()
         restoreBrightnessIfNeeded()
         UIApplication.shared.isIdleTimerDisabled = false
+        UIDevice.current.isProximityMonitoringEnabled = false
 
         if useFakeLockScreen {
             state = .fakeLockScreen
@@ -319,6 +329,7 @@ final class PrankManager: ObservableObject {
         } else if state == .prank {
             restoreBrightnessIfNeeded()
             UIApplication.shared.isIdleTimerDisabled = false
+            UIDevice.current.isProximityMonitoringEnabled = false
         }
     }
 
@@ -327,6 +338,9 @@ final class PrankManager: ObservableObject {
             resetSecretProgress()
             dimBrightness(captureOnlyIfNonZero: true)
             UIApplication.shared.isIdleTimerDisabled = true
+            if useProximitySensor {
+                UIDevice.current.isProximityMonitoringEnabled = true
+            }
             try? AVAudioSession.sharedInstance().setActive(true)
         }
     }
@@ -629,6 +643,14 @@ struct SetupView: View {
 
                     Toggle("Show Fake Lock Screen on Exit", isOn: $manager.useFakeLockScreen)
                         .font(.subheadline)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Toggle("Proximity Sensor Blackout", isOn: $manager.useProximitySensor)
+                            .font(.subheadline)
+                        Text("When covered or face-down, iOS turns the display completely off and blocks touch until uncovered.")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 .padding()
                 .background(Color(.secondarySystemBackground))

@@ -10,6 +10,7 @@ A SwiftUI iOS prank app that simulates a dead, unresponsive screen.
   - **Corner Tap Code** (default: `TL → BR → TR → BL`, editable 2–6 invisible corner taps)
   - **Backup:** **3-finger triple-tap** anywhere on the black screen
 - **Optional fake lock screen** on exit with swipe-up dismissal
+- **Proximity Sensor Blackout** toggle (`UIDevice.isProximityMonitoringEnabled`) — true hardware display-off when face-down or covered
 - Automatic brightness & volume restoration (including when backgrounding the app)
 - Persisted settings via `UserDefaults`
 
