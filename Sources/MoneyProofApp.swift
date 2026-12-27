@@ -814,4 +814,3 @@ struct PrankTouchOverlay: UIViewRepresentable {
         @objc func handleSingleTap() { onSingleTap?() }
     }
 }
-```
